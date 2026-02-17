@@ -8,7 +8,7 @@ Features added in this branch/commit:
 - Hold `Space` to temporarily increase snake speed (boost multiplier configurable)
 
 Requirements
-- Python 3.8+
+- Python 3.12+
 - pygame
 
 Quick setup (PowerShell)
@@ -44,3 +44,17 @@ pip install pygame
 ```
 
 If you want, I can also add a small `requirements-dev.txt` or package a runnable executable for Windows.
+
+Running on a Synology NAS (Docker)
+- Build the image on your Synology or a build machine (use image platform matching your NAS CPU if necessary):
+```bash
+docker build -t snake-python:latest .
+```
+- Run the container and expose the VNC port (connect with a VNC client to view the game):
+```bash
+docker run --rm -p 5900:5900 --name snake-nas snake-python:latest
+```
+- Notes:
+	- The container runs Xvfb + `x11vnc` and exposes display on port `5900`.
+	- On ARM-based Synology models you may need to build the image with `buildx` or on the NAS itself to get compatible architecture.
+	- If you prefer not to use VNC, you can modify `start.sh` to run headless logic or package a standalone build for a desktop.
